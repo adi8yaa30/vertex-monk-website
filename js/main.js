@@ -114,14 +114,12 @@
     });
   }
 
-  /* ---------- loader: the character builds stage by stage → shutters → hero intro ---------- */
+  /* ---------- loader: wordmark fills red with the counter → shutters → hero intro ---------- */
   const intro = VM.hero.intro();
   const loader = q('.loader');
   const count = q('.loader__count', loader);
   const bar = q('.loader__bar span', loader);
-  const figImgs = qa('.loader__figure img', loader);
-  const scan = q('.loader__scan', loader);
-  const steps = qa('.loader__steps li', loader);
+  const wordFill = q('.loader__word-fill', loader);
 
   const timeout = (ms) => new Promise((r) => setTimeout(r, ms));
   const heroImg = q('.hero__ninja img');
@@ -145,30 +143,15 @@
     finish();
   } else {
     const o = { v: 0 };
-    let lastStep = -1;
     const render = () => {
       const v = o.v;
       count.textContent = String(Math.round(v)).padStart(3, '0');
       bar.style.transform = `scaleX(${v / 100})`;
-      // stages 02–04 wipe in top→bottom under a scan line, like the process section
-      let scanT = -1, step = 0;
-      for (let k = 1; k < figImgs.length; k++) {
-        const t = VM.clamp((v - (k * 25 - 6)) / 20);
-        figImgs[k].style.clipPath = `inset(0 0 ${(1 - t) * 100}% 0)`;
-        if (t > 0 && t < 1) scanT = t;
-        if (t >= 0.5) step = k;
-      }
-      scan.style.opacity = scanT >= 0 ? 1 : 0;
-      if (scanT >= 0) scan.style.top = (scanT * 100) + '%';
-      if (step !== lastStep) {
-        lastStep = step;
-        steps.forEach((li, k) => { li.classList.toggle('is-active', k === step); li.classList.toggle('is-done', k < step); });
-      }
+      wordFill.style.clipPath = `inset(0 ${100 - v}% 0 0)`;
     };
     gsap.timeline()
-      .from(figImgs[0], { autoAlpha: 0, y: 30, duration: 0.6, ease: 'power3.out' }, 0)
-      .to(q('.loader__pedestal', loader), { scaleX: 1, duration: 0.7, ease: 'power3.out' }, 0.1)
-      .from([q('.loader__top', loader), q('.loader__steps', loader), q('.loader__bottom', loader)], { autoAlpha: 0, y: 12, duration: 0.5, stagger: 0.08 }, 0.1);
+      .from(qa('.loader__word span', loader), { yPercent: 40, autoAlpha: 0, duration: 0.7, ease: 'power3.out' }, 0)
+      .from([q('.loader__top', loader), q('.loader__bottom', loader)], { autoAlpha: 0, y: 12, duration: 0.5, stagger: 0.08 }, 0.1);
     const climb = gsap.to(o, { v: 86, duration: 1.8, ease: 'power1.inOut', onUpdate: render });
 
     Promise.all([ready, climb.then()]).then(() => {

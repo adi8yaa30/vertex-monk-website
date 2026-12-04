@@ -72,7 +72,7 @@ html.lenis, html.lenis body { height: auto; }
 .rough { filter: url(#rough); }
 .mask { display: block; overflow: hidden; }
 
-/* ---------- loader: the character assembles through the four stages ---------- */
+/* ---------- loader: wordmark fills red with the counter, then red shutters ---------- */
 .loader { position: fixed; inset: 0; z-index: 1000; color: var(--ink); font-family: var(--f-hud); }
 .loader__panel { position: absolute; inset: 0; background: var(--bone); overflow: hidden; }
 .loader__grid {
@@ -91,15 +91,12 @@ html.lenis, html.lenis body { height: auto; }
 }
 .loader__logo { width: 30px; height: 30px; }
 .loader__coords { margin-left: auto; font-family: var(--f-mono); font-weight: 400; letter-spacing: .08em; color: #777; }
-.loader__figure { position: absolute; left: 50%; top: 50%; height: min(64vh, 600px); aspect-ratio: 887 / 1774; transform: translate(-50%, -52%); }
-.loader__figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.loader__figure img:not(:first-of-type) { clip-path: inset(0 0 100% 0); }
-.loader__pedestal { position: absolute; left: -32%; right: -32%; bottom: -3%; height: 11%; border-radius: 50%; background: var(--red); box-shadow: 0 10px 0 #898787, 0 22px 18px rgba(0,0,0,.08); transform: scaleX(0); }
-.loader__scan { position: absolute; left: -55%; right: -55%; top: 0; height: 2px; background: var(--red); box-shadow: 0 0 10px 1px rgba(225,29,27,.7), 0 0 30px 6px rgba(225,29,27,.2); opacity: 0; }
-.loader__steps { position: absolute; left: 72px; top: 50%; transform: translateY(-50%); display: grid; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: .06em; color: #a5a29b; }
-.loader__steps li { position: relative; padding: 4px 26px 4px 10px; transition: color .25s, background-color .25s; clip-path: polygon(0 0, 100% 0, 100% 60%, 90% 100%, 0 100%); }
-.loader__steps li.is-active { color: var(--white); background: var(--ink); }
-.loader__steps li.is-done { color: var(--red); }
+.loader__word {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  font-family: var(--f-display); font-size: clamp(48px, 15.5vw, 250px); line-height: .9; letter-spacing: .01em; white-space: nowrap;
+}
+.loader__word-base { display: block; color: rgba(0, 0, 0, .09); }
+.loader__word-fill { position: absolute; inset: 0; color: var(--red); clip-path: inset(0 100% 0 0); }
 .loader__bottom { position: absolute; left: 72px; right: 72px; bottom: 52px; display: flex; justify-content: space-between; align-items: flex-end; }
 .loader__status { font-size: 12px; font-weight: 600; letter-spacing: .24em; }
 .loader__dots::after { content: ""; animation: loaderDots 1s steps(4) infinite; }
@@ -113,10 +110,8 @@ html:not(.js) .loader { display: none; }
 @media (max-width: 899px) {
   .loader__top { left: 28px; right: 28px; letter-spacing: .14em; font-size: 9.5px; }
   .loader__coords { display: none; }
-  .loader__steps { display: none; }
   .loader__bottom { left: 28px; right: 28px; }
   .loader__bar { left: 28px; right: 28px; }
-  .loader__figure { height: 52vh; }
 }
 
 /* ---------- grain ---------- */
