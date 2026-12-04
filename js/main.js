@@ -83,7 +83,7 @@
     return () => cleanups.forEach((f) => f());
   });
 
-  /* ---------- custom cursor: red arrow, tip = hotspot ---------- */
+  /* ---------- custom cursor: red pointer arrow, tip = hotspot ---------- */
   if (!reduce && VM.matches('finePointer')) {
     html.classList.add('has-cursor');
     const cur = q('.cursor');
@@ -99,7 +99,7 @@
       gsap.to(cur, { opacity: 1, duration: 0.2, overwrite: 'auto' });
     }, { passive: true });
     document.addEventListener('mouseleave', () => gsap.to(cur, { opacity: 0, duration: 0.2 }));
-    window.addEventListener('mousedown', () => gsap.fromTo(arrow, { x: 0 }, { x: 5, duration: 0.1, yoyo: true, repeat: 1, ease: 'power2.out' }));
+    window.addEventListener('mousedown', () => gsap.fromTo(arrow, { x: 0, y: 0 }, { x: 2, y: 2, duration: 0.1, yoyo: true, repeat: 1, ease: 'power2.out' }));
     document.addEventListener('mouseover', (e) => {
       // a red arrow would vanish on the red sections: switch to white there
       const onRed = e.target.closest('.drop, .portfolio, .contact') && !e.target.closest('.form-card, .pf-row, .topnav, .pf-detail__close');
@@ -109,7 +109,7 @@
       hovering = t;
       const txt = t ? t.dataset.cursor || '' : '';
       if (txt) label.textContent = txt;
-      gsap.to(arrow, { scale: t ? 1.35 : 1, rotation: t ? -14 : 0, duration: 0.3, ease: 'back.out(2.5)', overwrite: 'auto' });
+      gsap.to(arrow, { scale: t ? 1.2 : 1, duration: 0.3, ease: 'back.out(2.5)', overwrite: 'auto' });
       gsap.to(label, { scale: txt ? 1 : 0, duration: txt ? 0.3 : 0.2, ease: txt ? 'back.out(2)' : 'power2.in', overwrite: 'auto' });
     });
   }
