@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vertexmonk Studio — Characters for the world's biggest shooter</title>
+  <meta name="description" content="Vertexmonk is a boutique AAA game-art studio in Guwahati, Assam. Characters, hair, gear and props for eleven Call of Duty titles since 2016.">
+  <meta name="theme-color" content="#E11D1B">
+  <link rel="icon" href="assets/common/logo.webp" type="image/webp">
+  <script>document.documentElement.classList.add('js');</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@300;400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="image" href="assets/hero/ninja@2x.webp" imagesrcset="assets/hero/ninja@1x.webp 800w, assets/hero/ninja@2x.webp 1600w" imagesizes="60vw">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+
+<!-- ===================== SHARED SVG DEFS ===================== -->
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Torn / rough edge for display type -->
+    <filter id="rough" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.07 0.055" numOctaves="3" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="6.5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="rough-sm" x="-4%" y="-8%" width="108%" height="116%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.09 0.07" numOctaves="3" seed="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <symbol id="i-tri" viewBox="0 0 33 33"><path d="M16.8 0.05L0.1 32.17L16.9 26.71L32.34 31.34Z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 26 20"><path d="M0 0L26 10L0 20L5.5 10Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 16 16"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="7" width="10" height="7.5" rx="1"/></symbol>
+    <symbol id="i-tick" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===================== LOADER ===================== -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__panel">
+    <div class="loader__grid"></div>
+    <span class="loader__c loader__c--tl"></span><span class="loader__c loader__c--tr"></span>
+    <span class="loader__c loader__c--bl"></span><span class="loader__c loader__c--br"></span>
+    <div class="loader__top">
+      <img class="loader__logo" src="assets/common/logo.webp" alt="" width="200" height="200">
+      <span>VERTEXMONK STUDIO // CHARACTER PIPELINE</span>
+      <span class="loader__coords">26.14°N · 91.73°E</span>
+    </div>
+    <div class="loader__figure">
+      <span class="loader__pedestal"></span>
+      <img src="assets/process/stage-01-silhouette@1x.webp" alt="">
+      <img src="assets/process/stage-02-sculpt@1x.webp" alt="">
+      <img src="assets/process/stage-03-topology@1x.webp" alt="">
+      <img src="assets/process/stage-04-final@1x.webp" alt="">
+      <span class="loader__scan"></span>
+    </div>
+    <ol class="loader__steps">
+      <li class="is-active">01 // SILHOUETTE</li>
+      <li>02 // SCULPT</li>
+      <li>03 // TOPOLOGY</li>
+      <li>04 // FINAL</li>
+    </ol>
+    <div class="loader__bottom">
+      <span class="loader__status">BUILDING CHARACTER<span class="loader__dots"></span></span>
+      <span class="loader__count">000</span>
+    </div>
+    <div class="loader__bar"><span></span></div>
+  </div>
+  <div class="loader__shutters"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+
+<!-- ===================== CURSOR + GRAIN ===================== -->
+<div class="cursor" aria-hidden="true">
+  <svg class="cursor__arrow" viewBox="0 0 26 20"><path d="M0 0L26 10L0 20L5.5 10Z"/></svg>
+  <span class="cursor__label"></span>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ===================== COMPACT NAV (after hero) ===================== -->
+<header class="topnav" aria-label="Site">
+  <a class="topnav__logo" href="#home" data-scroll aria-label="Vertexmonk — back to top">
+    <img src="assets/common/logo.webp" alt="" width="200" height="200">
+  </a>
+  <nav class="topnav__links" aria-label="Compact">
+    <a href="#contact" data-scroll>Contact</a>
+    <a href="#home" data-scroll>Home</a>
+    <a href="#team" data-scroll>Team</a>
+    <a href="#portfolio" data-scroll>Portfolio</a>
+  </nav>
+</header>
+
+<!-- ===================== FALLING NINJA LAYER (section 2) ===================== -->
+<div class="diver" aria-hidden="true">
+  <canvas class="diver__fx"></canvas>
+  <div class="diver__ninja">
+    <img src="assets/drop/ninja-dive@1x.webp"
+         srcset="assets/drop/ninja-dive@1x.webp 700w, assets/drop/ninja-dive@2x.webp 1400w"
+         sizes="30vw" alt="" width="700" height="1050" decoding="async">
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ===================== 1. HERO ===================== -->
+<section class="hero" id="home" aria-label="Vertexmonk Studio">
+  <div class="hero__inner">
+    <svg class="hero__frame" viewBox="0 0 1652 1107" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<path class="frame-main" d="M30.6983 0.5H715.967L729.905 10.643H911.095L925.033 0.5H1610.3L1640.5 33.4648V1073.13L1610.3 1106.09H925.033L911.095 1095.95H729.905L715.967 1106.09H30.6983L0.5 1073.13V33.4648L30.6983 0.5Z" />
+<path class="frame-tick" d="M9.5 408.471H25.7345" />
+<path class="frame-tick" d="M1651.5 408.471H1635.27" />
+<path class="frame-tick" d="M9.5 420.797H18.7768" />
+<path class="frame-tick" d="M1651.5 420.797H1642.22" />
+<path class="frame-tick" d="M9.5 433.122H18.7768" />
+<path class="frame-tick" d="M1651.5 433.122H1642.22" />
+<path class="frame-tick" d="M9.5 445.448H18.7768" />
+<path class="frame-tick" d="M1651.5 445.448H1642.22" />
+<path class="frame-tick" d="M9.5 457.773H18.7768" />
+<path class="frame-tick" d="M1651.5 457.773H1642.22" />
+<path class="frame-tick" d="M9.5 470.098H25.7345" />
+<path class="frame-tick" d="M1651.5 470.098H1635.27" />
+<path class="frame-tick" d="M9.5 482.424H18.7768" />
+<path class="frame-tick" d="M1651.5 482.424H1642.22" />
+<path class="frame-tick" d="M9.5 494.749H18.7768" />
+<path class="frame-tick" d="M1651.5 494.749H1642.22" />
+<path class="frame-tick" d="M9.5 507.075H18.7768" />
+<path class="frame-tick" d="M1651.5 507.075H1642.22" />
+<path class="frame-tick" d="M9.5 519.4H18.7768" />
+<path class="frame-tick" d="M1651.5 519.4H1642.22" />
+<path class="frame-tick" d="M9.5 531.725H25.7345" />
+<path class="frame-tick" d="M1651.5 531.725H1635.27" />
+<path class="frame-tick" d="M9.5 544.051H18.7768" />
+<path class="frame-tick" d="M1651.5 544.051H1642.22" />
+<path class="frame-tick" d="M9.5 556.376H18.7768" />
+<path class="frame-tick" d="M1651.5 556.376H1642.22" />
+<path class="frame-tick" d="M9.5 568.702H18.7768" />
+<path class="frame-tick" d="M1651.5 568.702H1642.22" />
+<path class="frame-tick" d="M9.5 581.027H18.7768" />
+<path class="frame-tick" d="M1651.5 581.027H1642.22" />
+<path class="frame-tick" d="M9.5 593.353H25.7345" />
+<path class="frame-tick" d="M1651.5 593.353H1635.27" />
+<path class="frame-tick" d="M9.5 605.678H18.7768" />
+<path class="frame-tick" d="M1651.5 605.678H1642.22" />
+<path class="frame-tick" d="M9.5 618.003H18.7768" />
+<path class="frame-tick" d="M1651.5 618.003H1642.22" />
+<path class="frame-tick" d="M9.5 630.329H18.7768" />
+<path class="frame-tick" d="M1651.5 630.329H1642.22" />
+<path class="frame-tick" d="M9.5 642.654H18.7768" />
+<path class="frame-tick" d="M1651.5 642.654H1642.22" />
+<path class="frame-tick" d="M9.5 654.98H25.7345" />
+<path class="frame-tick" d="M1651.5 654.98H1635.27" />
+<path class="frame-tick" d="M9.5 667.305H18.7768" />
+<path class="frame-tick" d="M1651.5 667.305H1642.22" />
+<path class="frame-tick" d="M9.5 679.63H18.7768" />
+<path class="frame-tick" d="M1651.5 679.63H1642.22" />
+<path class="frame-tick" d="M9.5 691.956H18.7768" />
+<path class="frame-tick" d="M1651.5 691.956H1642.22" />
+<path class="frame-tick" d="M9.5 704.281H18.7768" />
+<path class="frame-tick" d="M1651.5 704.281H1642.22" />
+<path class="frame-tick" d="M9.5 716.607H25.7345" />
+<path class="frame-tick" d="M1651.5 716.607H1635.27" />
+</svg>
+
+    <a class="hero__logo" href="#home" data-scroll>
+      <img src="assets/common/logo.webp" alt="Vertexmonk Studio" width="200" height="200">
+    </a>
+    <nav class="hero__nav" aria-label="Primary">
+      <a href="#contact" data-scroll>Contact</a>
+      <a href="#home" data-scroll>Home</a>
+      <a href="#team" data-scroll>Team</a>
+      <a href="#portfolio" data-scroll>Portfolio</a>
+    </nav>
+
+    <h1 class="hero__headline">
+      <span class="mask"><span class="hero__line">Characters for the</span></span>
+      <span class="mask"><span class="hero__line"><em>World’s</em> biggest <em>shooter</em><span class="dot">.</span></span></span>
+    </h1>
+
+    <ul class="hero__services" aria-label="Services">
+      <li class="svc svc--a" title="Character art">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 15V13a7.5 7.5 0 0 1 15 0v2"/><path d="M3 15h18v3H3z"/><path d="M7.5 11.5h9"/><path d="M12 5.5v3"/></svg>
+        <span class="sr-only">Character art</span>
+      </li>
+      <li class="svc svc--b" title="Hair grooming">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="2.3"/><path d="M12 7.8v1.4"/><path d="M6.5 15a5.5 5.5 0 0 1 11 0"/><path d="M6.5 15c0 3 2.4 5.5 5.5 5.5s5.5-2.5 5.5-5.5"/><path d="M17.5 14c2 1.2 2.8 3.6 2 6.5"/><path d="M8.5 12.5c1.5-1.2 5.5-1.2 7 0"/></svg>
+        <span class="sr-only">Hair grooming</span>
+      </li>
+      <li class="svc svc--c" title="Environments and props">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5l8-4 8 4v9l-8 4-8-4z"/><path d="M4 7.5l8 4 8-4"/><path d="M12 11.5v9"/><path d="M8 5.5l8 4"/></svg>
+        <span class="sr-only">Environments and props</span>
+      </li>
+    </ul>
+
+    <div class="hero__smear" aria-hidden="true">
+      <img src="assets/hero/smear@1x.webp"
+           srcset="assets/hero/smear@1x.webp 1440w, assets/hero/smear@2x.webp 2880w"
+           sizes="100vw" alt="" width="1440" height="417">
+    </div>
+
+    <div class="hero__word" aria-hidden="true">
+      <span class="hero__part hero__part--a" data-split-chars>VERTEX</span>
+      <span class="hero__part hero__part--b" data-split-chars>MONK</span>
+    </div>
+    <p class="sr-only">Vertex Monk</p>
+
+    <div class="hero__ninja">
+      <div class="hero__ninja-par">
+        <div class="hero__ninja-breathe">
+          <img src="assets/hero/ninja@2x.webp"
+               srcset="assets/hero/ninja@1x.webp 800w, assets/hero/ninja@2x.webp 1600w"
+               sizes="(max-width: 899px) 110vw, 60vw"
+               alt="A Vertexmonk ninja character in black tactical gear with a red scarf"
+               width="1600" height="1584" fetchpriority="high">
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__projects">
+      <h2 class="hero__projects-title">Our projects</h2>
+      <div class="slider" data-cursor="VIEW">
+        <div class="slider__track">
+          <!-- Placeholders: the same image four times until more project shots are supplied -->
+          <figure class="slider__slide is-active"><img src="assets/hero/project-01@1x.webp" srcset="assets/hero/project-01@1x.webp 360w, assets/hero/project-01@2x.webp 720w" sizes="320px" alt="Project still: soldiers advancing through a dark alley" width="360" height="192"></figure>
+          <figure class="slider__slide"><img src="assets/hero/project-01@1x.webp" srcset="assets/hero/project-01@1x.webp 360w, assets/hero/project-01@2x.webp 720w" sizes="320px" alt="" width="360" height="192" loading="lazy"></figure>
+          <figure class="slider__slide"><img src="assets/hero/project-01@1x.webp" srcset="assets/hero/project-01@1x.webp 360w, assets/hero/project-01@2x.webp 720w" sizes="320px" alt="" width="360" height="192" loading="lazy"></figure>
+          <figure class="slider__slide"><img src="assets/hero/project-01@1x.webp" srcset="assets/hero/project-01@1x.webp 360w, assets/hero/project-01@2x.webp 720w" sizes="320px" alt="" width="360" height="192" loading="lazy"></figure>
+        </div>
+      </div>
+      <div class="slider__dashes" role="tablist" aria-label="Project slides">
+        <button class="dash is-active" role="tab" aria-label="Slide 1" aria-selected="true"><span></span></button>
+        <button class="dash" role="tab" aria-label="Slide 2" aria-selected="false"><span></span></button>
+        <button class="dash" role="tab" aria-label="Slide 3" aria-selected="false"><span></span></button>
+        <button class="dash" role="tab" aria-label="Slide 4" aria-selected="false"><span></span></button>
+      </div>
+    </div>
+
+    <div class="bbox bbox--light hero__about">
+      <p class="hero__about-text">Vertexmonk is a boutique game-art studio based in Guwahati, Assam. Since 2014 we have built characters, heads, hair, clothing, weapons, vehicles and props for some of the biggest AAA titles in the world, including eleven Call of Duty games across Infinity Ward, Treyarch and Sledgehammer. We are a small senior team that works inside our partners’ pipelines, matches their standards to the polygon and delivers on their milestones. Most of what we make lives under NDA. You’ve seen our work. You just didn’t know it was us.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 2. THE DROP ===================== -->
+<section class="drop" id="team" aria-label="About the studio">
+  <div class="torn" data-color="var(--red)"></div>
+  <div class="drop__inner">
+    <div class="drop__block drop__block--1">
+      <h2 class="drop__heading" data-reveal="lines">You’ve seen our work</h2>
+      <div class="bbox bbox--red" data-reveal="box">
+        <p>For more than a decade our artists have quietly shaped the characters millions of players see every day. Faces, hair, gear and clothing built in Guwahati have shipped inside Call of Duty titles from Infinite Warfare to Black Ops 7. We don’t put our name on the box. We put our craft into every asset, and we let the games speak for us.</p>
+      </div>
+    </div>
+
+    <div class="drop__bird drop__bird--one" aria-hidden="true"><div class="bob"><div class="flap"><svg class="bird-svg" viewBox="0 0 261 327" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<path d="M60 265.5L59 264L58 263V268.5L58.5 279L57 285L53 291.5L51.5 286L46 275L43 270.5L45 281.5V296.5L44 305.5L40 313.5L39 307.5L36 292.5L32.5 280H31V294V306.5L28.5 316L27 323L23.5 327L23 316.5V303.5L22 295L20.5 281.5V273.5H18.5L18 287.5L17 297.5L15 307.5L12.5 314L10 315.5V307.5L9.5 296.5V283L9 270.5L9.5 263H8L7 267L5 276.5L3 286.5L0.5 292.5L0 286V276L0.5 264L2 254.5L4.5 242L9 233L12.5 226L9 227L10 222.5L14 214L22.5 205L30.5 200L38.5 194L47 185L50 181L57 185.5L68 192.5L74 196L75 195L69 191L57.5 184L51.5 180L47 174.5L41.5 171.5L38 168L33 163.5L30.5 162.5H27H23.5L22 163.5L20.5 165.5V162.5L21.5 158.5L23.5 155.5L26.5 154.5L28 152.5L31.5 150L34.5 148.5L39 147.5H46L51.5 148.5L57 150H65H69.5L71.5 147.5L77 141.5L83 133.5L89.5 123.5L95.5 112.5L99 105.5L103.5 97L110 88.5L120.5 81L131.5 72.5L130.5 76.5L134.5 74L155 61L171 51.5L178.5 46L189 36.5L198.5 29.5L196 33.5L191 42L183.5 49L179 54.5L182.5 53L195 45.5L204.5 37.5L215 29L221.5 22L229 13L235.5 4L228 22.5L215 38.5L194 54.5L212 45.5L218.5 40.5L233.5 28.5L240.5 21L247 13L251.5 5L255.5 0L252 14.5L244.5 26L238.5 33.5L228.5 43.5L216.5 53L205 59L207.5 60L220.5 53.5L229 48.5L236.5 44.5L244 39.5L250 33.5L254.5 29.5L261 24L258.5 29.5L253.5 36.5L244.5 46.5L238 53L228 60L210 68L212 70L219.5 67.5L229 64L236.5 61L242.5 58L249.5 54L256 51.5L253.5 54.5L248.5 59L239.5 66.5L221.5 76L209 80L211.5 81.5L225 79L239.5 75.5L234 80.5L224.5 88L212 93L205.5 95.5L220.5 96L218.5 99L212.5 104L205 107.5L197.5 109.5L187.5 110L187 111L188.5 112.5L192 114.5L193 118L190.5 120L188 122L181 122.5V124L183 126L184 128.5V132L181 135L174.5 137L173.5 139V143V148L170 150L165.5 151.5L164.5 160L161 164L157 169L153 172L148 178L143 184L138 186.5L136.5 189L134 190L129 188.5L124.5 185.5L125.5 188L131.5 193.5L145 201L158.5 207L196 220.5L237 232.5L225.5 232L218 231.5L211.5 233L200.5 230.5L194.5 228.5V230.5L201.5 234L200 235.5H196.5L189 232.5L188.5 233.5L192 236L195 239L191 240.5H187V241.5L190 245L190.5 247.5L188 249.76L189.5 254.5L187.5 256L185.5 254L180 250.5V252L191.5 265.5V268.5L188 266L187 266.5L199 283.5V286L195.5 284L184.5 272.5L171.5 260L159 247L143.5 231.5L131 220L122.5 214L116 210.5L115.5 214L114 218L111.5 221.5L106 227L96.5 235.5L81.5 247L76.5 251L69.5 258.5L67 258L65.5 259L66 263L65.5 267L64 269.5L61.5 268.5L60 265.5Z" fill="white"/>
+</svg></div></div></div>
+
+    <blockquote class="drop__quote drop__quote--1" data-reveal="words">The best character work is the kind players never question.</blockquote>
+
+    <div class="drop__block drop__block--2">
+      <h2 class="drop__heading" data-reveal="lines">Built in the Northeast</h2>
+      <div class="bbox bbox--red" data-reveal="box">
+        <p>Guwahati is far from the industry’s usual map, and that is exactly why we started here. Vertexmonk brings together senior artists from Assam and across India with more than two decades of combined industry experience. We work with the discipline of a large outsourcing partner and the attention of a boutique studio, so every asset gets senior eyes before it ships.</p>
+      </div>
+    </div>
+
+    <div class="drop__block drop__block--3">
+      <h2 class="drop__heading" data-reveal="lines">Shipped, not showcased</h2>
+      <div class="bbox bbox--red" data-reveal="box">
+        <p>Most of our best work can’t be shown, because it belongs to the studios we build for. What we can show is the record: eleven titles, three AAA studios and ten consecutive years on the world’s biggest shooter franchise. We protect our partners’ IP as seriously as our own reputation, which is why they keep coming back.</p>
+      </div>
+    </div>
+
+    <div class="drop__bird drop__bird--two" aria-hidden="true"><div class="bob"><div class="flap"><svg class="bird-svg" viewBox="0 0 433 194" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<path d="M197.457 51.8486V50.1203L192.704 49.2561L186.223 48.8241L177.149 47.9599L166.78 45.7996L157.274 43.2071L137.399 36.294L121.412 30.245L111.474 28.0846L101.969 25.9243L94.6236 24.6281L82.9577 20.3074L72.1559 16.8508L54.0089 8.20935L40.1826 0L43.2071 3.88864L50.1203 10.8018L56.6013 15.9866L62.6503 19.0111L56.6013 17.7149L46.2316 14.2584L35.4298 9.50557L25.0601 4.75278L17.7149 0.864143L20.7394 5.61693L28.0846 11.6659L44.5033 19.8753L56.6013 24.6281L53.1448 25.0601L41.4788 22.8998L25.9243 19.8753L11.2339 14.6904L1.72829 11.6659L12.9621 19.8753L25.0601 25.9243L45.7996 30.6771H33.2695L16.4187 30.245L0 28.0846L10.8018 32.8374L18.5791 36.294L38.4543 39.3185L31.9733 40.6147H20.7394L6.91314 42.7751L9.93764 44.0713L22.0356 46.2316L37.5902 46.6637L42.343 47.9599L32.8374 50.9844L22.0356 54.0089L27.2205 56.1693H35.4298H45.7996L41.4788 60.0579L47.5278 62.6503L54.8731 64.8107L55.3051 65.6748L54.8731 66.1069L56.1693 69.1314L60.9221 71.2918L64.3786 73.02H67.8352L66.539 74.7483L68.6993 78.2049L73.02 80.7973H77.3408L79.9332 81.6615L80.7973 83.3898L83.8218 84.2539H87.7105L89.0067 85.118L90.735 87.7105L94.6236 90.735L97.6481 92.4632H101.969L103.697 93.7595L105.425 95.4877L108.45 97.216L112.339 96.3519L114.067 97.216L116.659 99.8085H120.116L123.14 100.241L124.869 101.537L126.165 103.265L128.325 104.561H133.078L134.806 102.401L136.102 103.265L139.559 105.425L142.584 106.722H146.04L147.768 107.154L149.929 108.45L154.682 111.042L158.57 109.746L161.163 109.314L163.323 109.746L165.051 111.474L168.076 112.771L170.668 111.906L172.829 109.746L175.853 111.042L179.31 112.771H183.63L186.655 111.474L188.383 111.906L192.272 112.339L196.16 111.042L197.457 108.45L196.16 103.697L197.457 98.9443L199.185 106.29L200.049 112.339L197.457 118.388L194.864 127.893L190.975 138.263L184.494 151.225L173.693 168.508L164.619 183.198L157.274 194H158.57L164.187 190.543L168.076 187.951L171.532 185.359L172.396 183.198H174.557L176.717 184.062L179.742 182.334L182.334 180.606L183.63 178.445H185.359L187.519 178.878L190.111 177.581L192.272 176.717L193.568 174.989L194.864 175.421L197.457 175.853H200.049L201.777 174.557L203.074 173.261L204.37 172.829L205.666 174.125L207.826 174.557L210.419 174.125L211.283 171.964L213.011 171.1L214.739 172.396L216.468 174.125L219.06 174.989L221.22 173.261H223.813L226.405 175.853L229.43 176.717L231.158 174.989L232.454 175.853L235.479 179.31L238.503 179.742L240.232 178.878H241.96L246.281 183.63H249.737L251.033 182.766L252.33 183.198L254.058 186.223L259.243 190.111L264.86 194H266.588L262.699 187.087L258.379 180.174L253.626 173.261L249.305 165.051L243.256 153.817L238.503 143.016L234.183 132.214L229.43 120.548L228.134 114.499L228.566 109.314L229.43 104.561L231.59 98.9443V107.586L231.158 111.042L233.318 112.771H238.071L241.096 111.474L242.824 112.771L246.713 113.635L249.737 112.771L252.33 111.474L254.058 112.339L257.514 113.635L260.539 112.339L263.563 109.746L264.86 111.042L266.588 111.906H269.612L272.637 111.042L274.797 109.314L276.958 109.746H279.982L282.575 108.882L284.303 107.586L286.031 108.45L289.488 108.882L292.08 107.586L294.241 105.425H296.833L299.857 104.561L302.882 102.833L304.61 100.241L305.474 98.0802H307.203L308.067 101.105L311.523 101.969L315.844 101.537L316.708 100.241L318.004 99.3764L321.029 98.0802L322.325 95.9198L324.053 94.6236L326.214 95.0557L330.535 94.6236L333.559 92.8953L334.855 89.8708L334.423 86.4143L332.695 83.8218H334.423L335.719 85.118L338.744 87.2784L343.497 87.7105L348.249 86.8463L349.978 84.686L350.41 82.5256H354.73L358.619 80.7973L360.347 79.5011L361.212 76.9087L360.78 75.1804L359.915 73.8842L362.94 74.3163L366.396 73.8842L369.853 72.588L371.581 69.9955L372.013 66.971L375.47 66.539L379.791 66.1069L382.815 64.8107L383.679 62.2183L381.087 60.0579L375.038 56.1693L372.013 54.0089H373.742L378.494 56.1693L384.543 58.3296L391.457 58.7617H400.53L404.851 57.4655L407.875 55.7372L401.826 54.441L393.185 51.8486L380.655 47.5278H382.383L388.432 48.392L401.394 48.8241L409.604 48.392L418.677 47.0958L426.022 44.9354L426.886 42.343H417.813L400.53 41.9109L388.864 41.4788L379.791 40.6147L392.321 38.8864L400.53 38.4543L407.011 37.5902L412.628 36.7261L417.813 34.9978L427.318 30.6771L432.071 27.2205H430.775L422.134 28.9488L413.492 30.6771L402.69 31.9733H377.63L381.951 30.6771L392.321 28.5167L401.394 26.3563L409.171 23.7639L416.085 20.3074L422.134 16.4187L428.183 10.8018L419.541 14.6904L410.9 17.7149L402.69 20.3074L388.432 23.3318L378.494 25.0601H371.581L372.878 23.7639L379.791 22.0356L388.432 19.0111L396.209 14.6904L403.987 9.50557L408.739 6.049L412.628 2.16036V0L410.036 1.29621L405.715 4.32071L399.234 7.34521L391.889 10.8018L383.247 14.2584L376.334 16.4187L368.125 19.4432L365.532 19.0111L366.396 17.7149L370.285 15.5546L378.494 11.2339L384.543 6.48107L388 2.59243V0L385.408 1.29621L378.494 5.61693L371.581 9.50557L358.619 15.5546L348.682 19.0111L329.238 25.9243L325.35 26.7884L326.214 25.0601H323.189L313.684 27.6526L300.722 31.9733L285.599 38.0223L273.069 42.7751L260.971 45.7996L252.762 47.5278L245.849 48.392L237.639 49.2561H232.454L229.43 48.8241L228.998 47.9599L227.269 45.7996L225.541 42.343L225.109 38.8864L224.245 33.2695L223.381 29.8129L222.085 27.6526L221.653 23.7639L222.949 21.6036L225.973 21.1715V19.8753L223.813 19.0111H220.788L218.628 20.7394L216.9 24.196L213.011 25.4922L209.555 28.9488L206.53 34.1336L203.938 39.3185L201.345 46.6637L199.617 52.2806L198.321 55.7372L196.592 56.1693V54.0089L197.457 51.8486Z" fill="white"/>
+</svg></div></div></div>
+
+    <blockquote class="drop__quote drop__quote--2" data-reveal="words">Small team. Big titles.<br>No shortcuts.</blockquote>
+  </div>
+</section>
+
+<!-- ===================== 3. PROCESS ===================== -->
+<section class="process" id="process" aria-label="Our process: from silhouette to final">
+  <div class="torn" data-color="var(--white)"></div>
+  <div class="process__stage">
+    <div class="process__grid" aria-hidden="true"></div>
+    <span class="pc pc--tl" aria-hidden="true"></span><span class="pc pc--tr" aria-hidden="true"></span>
+    <span class="pc pc--bl" aria-hidden="true"></span><span class="pc pc--br" aria-hidden="true"></span>
+    <span class="process__tab" aria-hidden="true"></span>
+
+    <div class="process__tag tag-angled"><span class="process__tag-text">SILHOUETTE</span></div>
+    <div class="process__counter" aria-live="polite"><span class="process__counter-cur">01</span> / <span>04</span></div>
+
+    <div class="process__log">
+      <div class="tag-angled tag-angled--sm">BUILD LOG</div>
+      <ol class="log" aria-label="Build log"><!-- filled from data.js --></ol>
+      <p class="process__desc"></p>
+    </div>
+
+    <div class="process__words" aria-hidden="true"><div class="process__track"><!-- filled from data.js --></div></div>
+
+    <div class="process__figure">
+      <svg class="pedestal" viewBox="0 0 400 120" aria-hidden="true">
+        <ellipse class="pedestal__shadow" cx="200" cy="96" rx="163" ry="19.7" fill="#414141" fill-opacity="0.1"/>
+        <path class="pedestal__under" transform="translate(10 18)" d="M379.914 29.8316C379.914 53.0911 295.109 90.3721 189.957 90.3721C84.8043 90.3721 0 53.5298 0 30.2703C0 7.01071 84.8043 0 189.957 0C295.109 0 379.914 6.57201 379.914 29.8316Z" fill="#898787"/>
+        <ellipse class="pedestal__top" cx="200" cy="42" rx="190.4" ry="42.1" fill="#E11C1C"/>
+        <ellipse class="pedestal__ring" cx="200" cy="42" rx="197" ry="47" fill="none" stroke="#E11C1C" stroke-width="1.4" stroke-dasharray="6 9"/>
+      </svg>
+      <div class="process__chars"><!-- filled from data.js --></div>
+      <span class="process__scan" aria-hidden="true"></span>
+    </div>
+
+    <aside class="stats" aria-label="Stage stats">
+      <div class="stats__head"><span class="stats__title">SILHOUETTE</span><span class="stats__code">STG-01</span></div>
+      <dl class="stats__rows">
+        <div class="stats__row"><dt>TOOL</dt><dd data-k="tool"></dd></div>
+        <div class="stats__row"><dt>OUTPUT</dt><dd data-k="output"></dd></div>
+        <div class="stats__row"><dt>EST. TIME</dt><dd data-k="time"></dd></div>
+      </dl>
+      <div class="stats__bars">
+        <div class="bar"><div class="bar__lbl"><span>FORM</span><span data-k="form">0%</span></div><div class="bar__track"><span class="bar__fill" data-bar="form"></span></div></div>
+        <div class="bar"><div class="bar__lbl"><span>DETAIL</span><span data-k="detail">0%</span></div><div class="bar__track"><span class="bar__fill" data-bar="detail"></span></div></div>
+        <div class="bar bar--red"><div class="bar__lbl"><span>GAME-READY</span><span data-k="ready">0%</span></div><div class="bar__track"><span class="bar__fill" data-bar="ready"></span></div></div>
+      </div>
+      <div class="stats__status"><span class="stats__dot"></span><span data-k="status">IN PROGRESS - STAGE 01</span></div>
+    </aside>
+
+    <div class="process__strip" aria-hidden="true">
+      <div class="strip__track"><!-- filled from data.js --></div>
+      <svg class="strip__pointer" viewBox="0 0 33 33"><use href="#i-tri"/></svg>
+    </div>
+
+    <div class="process__progress" aria-hidden="true"><span></span></div>
+  </div>
+
+  <!-- Vertical fallback (mobile + reduced motion) -->
+  <div class="process__stack"><!-- filled from data.js --></div>
+</section>
+
+<!-- ===================== 4. PORTFOLIO ===================== -->
+<section class="portfolio" id="portfolio" aria-label="Portfolio">
+  <div class="torn" data-color="var(--red)"></div>
+  <div class="portfolio__inner">
+    <header class="portfolio__head">
+      <h2 class="portfolio__title" data-reveal="lines">Portfolio</h2>
+      <p class="portfolio__intro">Eleven Call of Duty titles since 2016. Characters, hair and gear for Infinity Ward, Treyarch and Sledgehammer.</p>
+    </header>
+
+    <div class="pf">
+      <ul class="pf__list"><!-- filled from data.js --></ul>
+
+      <!-- One floating preview card that follows the hovered row -->
+      <div class="pf-card" aria-hidden="true">
+        <svg class="pf-card__bg" viewBox="0 0 423 359" preserveAspectRatio="none"><path d="M1 1H375L422 22V358H19L1 320Z"/></svg>
+        <div class="pf-card__win" data-flip-id="pf-image">
+          <div class="pf-card__stack"></div>
+          <i class="pf-card__br pf-card__br--tl"></i><i class="pf-card__br pf-card__br--br"></i>
+        </div>
+        <div class="pf-card__meta">
+          <div class="pf-card__left">
+            <span class="pf-card__chev">›</span>
+            <div class="pf-mask pf-card__small"><div class="pf-card__small-stack"></div></div>
+          </div>
+          <div class="pf-mask pf-card__heading"><div class="pf-card__heading-stack"></div></div>
+        </div>
+        <div class="pf-card__rule"></div>
+        <div class="pf-mask pf-card__status"><div class="pf-card__status-stack"></div></div>
+      </div>
+
+      <!-- Click-to-expand detail view -->
+      <div class="pf-detail" role="dialog" aria-modal="false" aria-labelledby="pf-detail-title" hidden>
+        <div class="pf-detail__img" data-flip-id="pf-image"><img src="" alt=""></div>
+        <div class="pf-detail__text">
+          <span class="pf-detail__kicker">CALL OF DUTY</span>
+          <h3 class="pf-detail__title" id="pf-detail-title"></h3>
+          <dl class="pf-detail__meta">
+            <div><dt>Studio</dt><dd data-d="studio"></dd></div>
+            <div><dt>Year</dt><dd data-d="year"></dd></div>
+            <div><dt>Status</dt><dd data-d="status"></dd></div>
+          </dl>
+          <p class="pf-detail__copy" data-d="blurb"></p>
+          <button class="pf-detail__close" type="button" data-cursor="CLOSE">Close <span aria-hidden="true">✕</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tri-row" aria-hidden="true">
+      <svg><use href="#i-tri"/></svg><svg><use href="#i-tri"/></svg><svg><use href="#i-tri"/></svg><svg><use href="#i-tri"/></svg><svg><use href="#i-tri"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5. BASE OF OPERATIONS ===================== -->
+<!-- The Figma frame is white; add the class "map--dark" for the black variant described in the brief. -->
+<section class="map" id="base" aria-label="Base of operations">
+  <div class="torn" data-color="var(--map-bg)"></div>
+  <div class="map__inner">
+    <h2 class="map__title" data-reveal="lines">Base of operations</h2>
+    <p class="map__intro">Headquartered in Guwahati, Assam, 12,600 km from Los Angeles and plugged directly into AAA production pipelines around the world.</p>
+
+    <div class="map__world">
+      <canvas class="map__dots" aria-hidden="true"></canvas>
+      <svg class="map__overlay" viewBox="0 0 1365 578" aria-hidden="true">
+        <defs>
+          <mask id="route-mask-1" maskUnits="userSpaceOnUse"><path class="route-reveal" d="M404 224.4 Q723.4 -14.4 973 189.9" stroke="#fff" stroke-width="44" fill="none"/></mask>
+          <mask id="route-mask-2" maskUnits="userSpaceOnUse"><path class="route-reveal" d="M404 224.4 Q736.7 -72.5 958.8 174.6" stroke="#fff" stroke-width="44" fill="none"/></mask>
+        </defs>
+        <g class="map__routes" transform="translate(403.2 62.4)">
+          <g mask="url(#route-mask-1)" transform="translate(-403.2 -62.4)"><g transform="translate(403.2 62.4)"><path class="route-dash" d="M0.828613 162.026C1.70476 161.294 2.58092 160.565 3.45709 159.839M570.337 127.529C569.407 126.868 568.477 126.209 567.548 125.555M8.71416 155.521C10.4665 154.094 12.219 152.68 13.9714 151.278M19.2439 147.099C21.038 145.69 22.8322 144.294 24.6263 142.912M30.009 138.803C31.8032 137.446 33.5975 136.103 35.3918 134.773M40.8777 130.747C42.7139 129.413 44.5502 128.093 46.3865 126.787M51.8955 122.91C53.7567 121.614 55.618 120.333 57.4793 119.065M63.1144 115.271C64.9927 114.02 66.8712 112.784 68.7496 111.563M74.44 107.907C76.3602 106.688 78.2804 105.484 80.2006 104.296M85.9614 100.775C87.8962 99.6074 89.8311 98.4553 91.766 97.3186M97.6504 93.9088C99.6119 92.7879 101.573 91.6828 103.535 90.5934M109.46 87.3505C111.462 86.2711 113.463 85.2081 115.465 84.1614M121.471 81.0704C123.487 80.0491 125.504 79.0444 127.52 78.0564M133.642 75.1074C135.683 74.1415 137.724 73.1925 139.765 72.2606M145.94 69.4928C148.018 68.5789 150.096 67.6826 152.174 66.8039M158.408 64.2209C160.508 63.3688 162.607 62.5347 164.707 61.7185M171.046 59.3094C173.159 58.5246 175.272 57.7579 177.385 57.0095M183.802 54.7928C185.947 54.0706 188.092 53.3671 190.237 52.6824M196.677 50.6833C198.851 50.0275 201.025 49.391 203.199 48.7738M209.722 46.9799C211.904 46.3991 214.086 45.8378 216.268 45.2958M222.866 43.7165C225.066 43.2098 227.265 42.7228 229.465 42.2555M236.102 40.9054C238.323 40.4737 240.543 40.0622 242.764 39.6708M249.425 38.5569C251.661 38.2032 253.897 37.87 256.134 37.5571M262.845 36.6793C265.085 36.4067 267.326 36.1546 269.566 35.9229M276.312 35.2872C278.561 35.0959 280.81 34.9252 283.058 34.7752M289.818 34.3862C292.073 34.2771 294.328 34.1887 296.583 34.1211M303.349 33.9804C305.606 33.9542 307.862 33.9487 310.119 33.964M316.889 34.0721C319.144 34.1289 321.399 34.2063 323.654 34.3045M330.412 34.6607C332.664 34.8001 334.917 34.9602 337.17 35.1409M343.906 35.743C346.15 35.964 348.394 36.2055 350.637 36.4675M357.363 37.3143C359.592 37.6154 361.821 37.9366 364.051 38.2781M370.739 39.3634C372.96 39.7438 375.181 40.1444 377.402 40.565M384.034 41.8807C386.244 42.3392 388.455 42.8175 390.666 43.3158M397.244 44.8569C399.431 45.3889 401.619 45.9404 403.806 46.5114M410.364 48.2812C412.524 48.8835 414.685 49.5048 416.845 50.145M423.327 52.1227C425.478 52.7979 427.629 53.4919 429.779 54.2047M436.169 56.3776C438.299 57.1204 440.429 57.8816 442.559 58.6613M448.896 61.0352C450.993 61.8385 453.089 62.6598 455.186 63.4989M461.476 66.0698C463.547 66.9341 465.619 67.816 467.69 68.7152M473.872 71.4504C475.933 72.3794 477.993 73.3256 480.054 74.2892M486.143 77.1865C488.166 78.1655 490.189 79.1612 492.211 80.1735M498.279 83.2603C500.267 84.2879 502.255 85.3316 504.244 86.3914M510.193 89.6106C512.176 90.6996 514.16 91.8047 516.143 92.9257M521.985 96.2741C523.928 97.4028 525.87 98.5468 527.813 99.7062M533.641 103.23C535.549 104.399 537.458 105.583 539.366 106.782M545.07 110.408C546.971 111.632 548.873 112.87 550.774 114.122M556.391 117.866C558.25 119.119 560.109 120.387 561.969 121.668" stroke-width="2.28077" /></g></g>
+<g mask="url(#route-mask-2)" transform="translate(-403.2 -62.4)"><g transform="translate(403.2 62.4)"><path class="route-dash" d="M0.828613 162.026C1.63033 161.178 2.43203 160.334 3.23372 159.492M555.854 112.191C554.98 111.418 554.107 110.649 553.233 109.884M8.04371 154.486C9.64699 152.83 11.2502 151.188 12.8534 149.56M17.6628 144.714C19.3094 143.069 20.956 141.437 22.6025 139.82M27.5595 134.995C29.2118 133.4 30.864 131.82 32.5162 130.254M37.5291 125.547C39.232 123.962 40.9349 122.393 42.6377 120.839M47.746 116.222C49.4487 114.698 51.1513 113.189 52.8539 111.696M58.1121 107.131C59.8667 105.624 61.6212 104.133 63.3756 102.658M68.6387 98.2807C70.428 96.8091 72.2172 95.3541 74.0064 93.9159M79.4279 89.6089C81.235 88.1903 83.0421 86.7887 84.849 85.4042M90.3425 81.2475C92.203 79.8575 94.0635 78.4855 95.9239 77.1317M101.505 73.1244C103.383 71.7939 105.262 70.4818 107.14 69.1882M112.881 65.2909C114.795 64.011 116.709 62.7502 118.623 61.5086M124.413 57.8099C126.38 56.5733 128.347 55.3569 130.314 54.1607M136.214 50.6329C138.2 49.466 140.186 48.3198 142.172 47.1941M148.229 43.8244C150.248 42.7225 152.266 41.6419 154.285 40.5826M160.416 37.4309C162.486 36.3893 164.555 35.3702 166.624 34.3734M172.831 31.4504C174.934 30.4831 177.036 29.5389 179.139 28.6178M185.489 25.9059C187.606 25.0255 189.722 24.1684 191.839 23.3349M198.317 20.8569C200.478 20.0548 202.639 19.277 204.799 18.5238M211.315 16.3264C213.516 15.6093 215.716 14.9176 217.917 14.2513M224.518 12.3285C226.741 11.7067 228.963 11.1107 231.186 10.5407M237.889 8.90001C240.125 8.37888 242.361 7.88398 244.597 7.4153M251.383 6.07335C253.645 5.65288 255.907 5.25926 258.169 4.89249M264.985 3.86837C267.268 3.55268 269.55 3.26434 271.832 3.00335M278.678 2.30242C280.973 2.09498 283.267 1.9152 285.561 1.76307M292.445 1.38957C294.741 1.29264 297.038 1.22342 299.334 1.1819M306.23 1.14053C308.529 1.15451 310.827 1.19625 313.125 1.26576M320.009 1.557C322.303 1.68175 324.597 1.83418 326.891 2.01427M333.758 2.636C336.039 2.87007 338.321 3.13151 340.602 3.42034M347.446 4.36897C349.71 4.70986 351.973 5.0777 354.236 5.47249M361.018 6.7364C363.269 7.18278 365.521 7.65584 367.772 8.15559M374.471 9.72141C376.704 10.2696 378.936 10.844 381.169 11.4447M387.79 13.3032C389.989 13.9459 392.187 14.614 394.385 15.3076M400.965 17.4598C403.124 18.1908 405.282 18.9464 407.441 19.7265M413.916 22.1405C416.054 22.9621 418.192 23.8078 420.33 24.6776M426.672 27.3281C428.786 28.2351 430.899 29.1657 433.013 30.1199M439.25 33.0043C441.316 33.9822 443.382 34.9827 445.447 36.0056M451.644 39.142C453.662 40.1858 455.681 41.2512 457.7 42.338M463.744 45.6568C465.755 46.7827 467.766 47.9299 469.778 49.0984M475.664 52.5799C477.627 53.7607 479.589 54.9619 481.551 56.1834M487.417 59.8959C489.326 61.1237 491.234 62.3707 493.143 63.637M498.868 67.4935C500.771 68.7944 502.674 70.1145 504.576 71.4536M510.14 75.4244C511.995 76.7661 513.849 78.1261 515.704 79.5042M521.267 83.693C523.068 85.0669 524.869 86.4579 526.67 87.866M532.072 92.1415C533.872 93.5838 535.673 95.0432 537.474 96.5198M542.749 100.895C544.496 102.361 546.244 103.843 547.991 105.341" stroke-width="2.28077" /></g></g>
+        </g>
+        <path class="route-path" id="route-1" d="M404 224.4 Q723.4 -14.4 973 189.9" fill="none" stroke="none"/>
+        <path class="route-path" id="route-2" d="M404 224.4 Q736.7 -72.5 958.8 174.6" fill="none" stroke="none"/>
+        <circle class="route-runner" r="3.4"/>
+        <circle class="route-runner" r="3.4"/>
+        <!-- Markers (Guwahati on the left; LA + Bay Area on the right) -->
+        <g class="marker-hq" transform="translate(404 224)">
+          <circle class="marker-hq__ring" r="8"/>
+          <circle class="marker-hq__ring" r="8"/>
+          <circle class="marker-hq__dot" r="8"/>
+        </g>
+        <rect class="marker-us" x="968.3" y="184.6" width="10.3" height="10.3"/>
+        <rect class="marker-us" x="954.3" y="169.3" width="10.3" height="10.3"/>
+      </svg>
+    </div>
+
+    <aside class="intel" aria-label="Base intel">
+      <div class="intel__head"><span class="intel__title">BASE INTEL</span><span class="intel__code">VM-HQ</span></div>
+      <dl class="intel__rows"><!-- filled from data.js --></dl>
+      <div class="intel__clock"><span class="intel__clock-dot"></span>LOCAL TIME · <time class="intel__time">--:--:--</time> IST</div>
+    </aside>
+
+    <ul class="chips"><!-- filled from data.js --></ul>
+  </div>
+</section>
+
+<!-- ===================== 6. CONTACT + FOOTER ===================== -->
+<section class="contact" id="contact" aria-label="Contact">
+  <div class="torn" data-color="var(--red)"></div>
+  <div class="contact__inner">
+    <h2 class="contact__word" aria-label="Contact"><span data-split-chars>CONTACT</span></h2>
+
+    <div class="contact__ninja" aria-hidden="true">
+      <img src="assets/contact/ninja-stand@1x.webp"
+           srcset="assets/contact/ninja-stand@1x.webp 550w, assets/contact/ninja-stand@2x.webp 1100w"
+           sizes="40vw" alt="" width="550" height="750" loading="lazy" decoding="async">
+    </div>
+
+    <div class="bbox bbox--plain contact__side contact__side--left">
+      <p><span class="up">Need assets faster than your next milestone?</span> Characters, hair, environments or hard surface.</p>
+    </div>
+    <div class="bbox bbox--plain contact__side contact__side--right">
+      <p>HQ: GUWAHATI, ASSAM<br>26.14° N, 91.73° E<br>RESPONSE WITHIN 24 HOURS</p>
+    </div>
+
+    <div class="form-card">
+      <svg class="form-card__bg" viewBox="0 0 707 330" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H619L707 38V330H52L0 305Z"/></svg>
+      <svg class="form-card__dots" viewBox="0 0 64 124" aria-hidden="true"><!-- generated --></svg>
+      <div class="form-card__tris" aria-hidden="true"><svg class="tris-svg" viewBox="0 0 33 175" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<path d="M16.8159 0.0525157L0.109351 32.1744L16.9068 26.7129L32.3373 31.344L16.8159 0.0525157Z" fill="#E11C1C" fill-opacity="0.8"/>
+<path d="M16.8832 35.2268L0.176733 67.3487L16.9742 61.8872L32.4047 66.5183L16.8832 35.2268Z" fill="#E11C1C" fill-opacity="0.8"/>
+<path d="M16.8832 71.031L0.176733 103.153L16.9742 97.6914L32.4047 102.322L16.8832 71.031Z" fill="#E11C1C" fill-opacity="0.8"/>
+<path d="M16.8159 106.834L0.109351 138.956L16.9068 133.494L32.3373 138.125L16.8159 106.834Z" fill="#E11C1C" fill-opacity="0.8"/>
+<path d="M16.8823 142.008L0.175757 174.13L16.9732 168.668L32.4037 173.3L16.8823 142.008Z" fill="#E11C1C" fill-opacity="0.8"/>
+</svg></div>
+
+      <form class="brief" novalidate>
+        <!-- TODO: wire this form to a real form service (Formspree, Basin, a serverless function…).
+             Until then submit() only plays the UI animation; nothing is sent anywhere. -->
+        <p class="brief__title">Fill this out. We’ll turn your brief into characters.</p>
+        <div class="field">
+          <input id="f-name" name="name" type="text" autocomplete="name" placeholder=" " required>
+          <label for="f-name">NAME</label>
+        </div>
+        <div class="field">
+          <input id="f-email" name="email" type="text" autocomplete="email" placeholder=" " required>
+          <label for="f-email">STUDIO / EMAIL</label>
+        </div>
+        <div class="field field--area">
+          <textarea id="f-msg" name="message" rows="4" placeholder=" " required></textarea>
+          <label for="f-msg">TELL US ABOUT YOUR PROJECT</label>
+        </div>
+        <button class="transmit" type="submit" data-cursor="SEND">
+          <span class="transmit__fill" aria-hidden="true"></span>
+          <span class="transmit__label">TRANSMIT</span>
+          <svg class="transmit__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+        <p class="brief__error" role="alert" hidden>Please fill in all three fields.</p>
+      </form>
+      <div class="brief__done" role="status" hidden>
+        <p class="brief__done-title">BRIEF RECEIVED.</p>
+        <p>We’ll reply within 24 hours.</p>
+        <p class="brief__done-note">Demo build: this form is not connected yet, so nothing was sent.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <nav class="footer__links" aria-label="Footer">
+      <a href="#contact" data-scroll>Contact</a>
+      <a href="#home" data-scroll>Home</a>
+      <a href="#team" data-scroll>Team</a>
+      <a href="#portfolio" data-scroll>Portfolio</a>
+    </nav>
+    <p class="footer__copy">© 2026 VERTEXMONK STUDIO LLP</p>
+    <div class="footer__logo">
+      <img src="assets/common/footer-logotype@1x.webp"
+           srcset="assets/common/footer-logotype@1x.webp 400w, assets/common/footer-logotype@2x.webp 800w"
+           sizes="25vw" alt="Vertex Monk" width="400" height="278" loading="lazy">
+    </div>
+  </footer>
+</section>
+
+</main>
+
+<!-- Libraries (pinned versions) -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+<script src="js/data.js"></script>
+<script src="js/util.js"></script>
+<script src="js/sections/hero.js"></script>
+<script src="js/sections/drop.js"></script>
+<script src="js/sections/process.js"></script>
+<script src="js/sections/portfolio.js"></script>
+<script src="js/sections/map.js"></script>
+<script src="js/sections/contact.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
