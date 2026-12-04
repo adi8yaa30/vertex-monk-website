@@ -72,6 +72,9 @@
         setR(4 * Math.sin(p * Math.PI * 4 + 0.6));
         setS(0.92 + 0.22 * p);
         setO(o);
+        // only show the diver (and his speed lines) over the red section, never over the hero
+        const top = section.getBoundingClientRect().top;
+        diver.style.clipPath = top > 0 ? `inset(${top}px 0 0 0)` : '';
         // speed-line intensity peaks while he's held in frame
         intensity = p < p0 ? 0 : p < pA ? clamp((p - p0) / (pA - p0)) : p < pB ? 1 : 1 - clamp((p - pB) / (1 - pB)) * 0.6;
       };
@@ -160,6 +163,7 @@
         st.kill();
         gsap.ticker.remove(tick);
         diver.style.visibility = 'hidden';
+        diver.style.clipPath = '';
       });
       return () => cleanups.forEach((f) => f());
     }

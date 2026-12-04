@@ -71,15 +71,13 @@
         window.addEventListener('mousemove', onMove, { passive: true });
         cleanups.push(() => window.removeEventListener('mousemove', onMove));
 
-        // scroll out: the word splits, smear swells, ninja lifts away (hand-over to the diver)
+        // scroll out: the word splits and the smear swells; the ninja scrolls with the page
         gsap.timeline({
           scrollTrigger: { trigger: r, start: 'top top', end: 'bottom top', scrub: true }
         })
           .to(q('.hero__part--a', r), { xPercent: -42, ease: 'none' }, 0)
           .to(q('.hero__part--b', r), { xPercent: 62, ease: 'none' }, 0)
           .to(q('.hero__smear', r), { scale: 1.12, ease: 'none' }, 0)
-          .to(q('.hero__ninja', r), { y: () => -260 * u(), ease: 'power1.in' }, 0)
-          .to(q('.hero__ninja', r), { autoAlpha: 0, ease: 'power2.in', duration: 0.6 }, 0.4)
           .to([q('.hero__headline', r), q('.hero__services', r)], { y: () => -80 * u(), ease: 'none' }, 0);
       }
 
